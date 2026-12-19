@@ -210,12 +210,6 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   .spine.ring { font-size: 0.58rem; }
   .actions .btn { width: 100%; text-align: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  canvas.snow { display: none; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
-}
 </style>
 </head>
 <body>
@@ -354,7 +348,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm = false; // Owner's choice: effects play on every device
 
   // Lines appear as you reach them
   var items = document.querySelectorAll('.reveal');
