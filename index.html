@@ -152,7 +152,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .more { background: var(--paper); color: #17120a; padding: clamp(4.5rem, 11vw, 8rem) 1.4rem; text-align: center; position: relative; z-index: 41; }
 .more h2 { margin: 0.5rem 0 0; font-size: clamp(2.3rem, 8.5vw, 4.6rem); line-height: 1; }
 .more .lede { max-width: 34rem; margin: 1.3rem auto 0; font-size: clamp(1.15rem, 4vw, 1.4rem); }
-.shelf { max-width: 60rem; margin: 3.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 3vw, 2.4rem); align-items: end; }
+.shelf { max-width: 60rem; margin: 3.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 3vw, 2.4rem); align-items: start; }
 .shelf figure { margin: 0; }
 .spine { aspect-ratio: 2 / 3; border-radius: 2px 6px 6px 2px; display: grid; place-items: center; padding: 8%; box-shadow: 0.5rem 0.9rem 1.6rem rgba(40, 25, 5, 0.35), inset 0.35rem 0 0.4rem -0.2rem rgba(0, 0, 0, 0.4); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; font-size: clamp(0.82rem, 3.5vw, 2rem); }
 .shelf figure:hover .spine { transform: translateY(-0.8rem) rotate(-2deg); }
@@ -160,7 +160,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .spine.acorn { background: linear-gradient(160deg, #c8791f, #6b3410); color: #fff3d6; }
 .spine.ring { background: linear-gradient(160deg, #3a3f6b, #12142b); color: #d9dcff; font-size: clamp(0.6rem, 2.5vw, 1.5rem); }
 .shelf figcaption { margin-top: 1rem; font-size: clamp(0.85rem, 2.8vw, 1.05rem); line-height: 1.35; }
+.spine.art { padding: 0; width: 100%; height: auto; display: block; object-fit: cover; }
+.shelf figcaption cite { font-size: 1.5em; font-weight: 700; }
 .shelf figcaption .caps { display: block; font-size: 0.68rem; letter-spacing: 0.16em; color: #7a2a12; }
+.shelf figcaption .pitch { display: block; margin-top: 0.6rem; font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
 
 /* Author */
 .author { background: var(--black); padding: clamp(4.5rem, 11vw, 8rem) 1.4rem; position: relative; z-index: 41; }
@@ -191,6 +194,12 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   .hero { padding-top: 12.5rem; }
   .pines { height: 10rem; background-size: 52px 104px, 38px 84px, 46px 124px; }
   .facts { grid-template-columns: 1fr; }
+  .shelf { grid-template-columns: 1fr; gap: 2rem; }
+  .shelf figure { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; align-items: center; text-align: left; }
+  .shelf figcaption { margin-top: 0; }
+  .spine { font-size: 0.8rem; }
+  .spine.ring { font-size: 0.58rem; }
+  .actions .btn { width: 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -289,8 +298,9 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
           <div><dt>Back cover art</dt><dd>Itzel Martinez</dd></div>
         </dl>
         <div class="actions">
-          <button class="btn" id="share" type="button">Tell a friend</button>
-          <a class="btn ghost" href="#more">More books</a>
+          <a class="btn" href="climate-release.ics" download="climate-release.ics">Remind me on Jan 1</a>
+          <a class="btn ghost" href="mailto:mail@iancalvello.com?subject=Tell%20me%20when%20Climate%20is%20out&amp;body=Please%20email%20me%20when%20Climate%20is%20available.">Email me when it’s out</a>
+          <button class="btn ghost" id="share" type="button">Tell a friend</button>
         </div>
       </div>
     </div>
@@ -303,15 +313,15 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
     <div class="shelf">
       <figure>
         <div class="spine climate" aria-hidden="true">Climate</div>
-        <figcaption><cite>Climate</cite><span class="caps">January 1, 2027</span></figcaption>
+        <figcaption><cite>Climate</cite><span class="caps">January 1, 2027</span><span class="pitch">Three hundred days of sunshine a year. In Washington.</span></figcaption>
       </figure>
       <figure>
-        <div class="spine acorn" aria-hidden="true">Acorn</div>
-        <figcaption><cite>Acorn</cite><span class="caps">Details to come</span></figcaption>
+        <img class="spine art" src="assets/acorn-cover.jpg" width="640" height="960" loading="lazy" alt="Cover of Acorn by Ian Calvello: a red-haired girl reaches toward a boy who is crumbling away, framed by an oak tree at sunset">
+        <figcaption><cite>Acorn</cite><span class="caps">Coming later</span><span class="pitch">When the boy she loves vanishes, high school misfit Brooke sets out to find him, which is how she ends up having to explain how she got away with murder.</span></figcaption>
       </figure>
       <figure>
-        <div class="spine ring" aria-hidden="true">Ringbreaker</div>
-        <figcaption><cite>Ringbreaker</cite><span class="caps">Details to come</span></figcaption>
+        <img class="spine art" src="assets/ringbreaker-cover.jpg" width="640" height="960" loading="lazy" alt="Cover of Ringbreaker by Ian Calvello: a girl with a knife stands on a rock before a shattering golden ring and a mountain valley at night">
+        <figcaption><cite>Ringbreaker</cite><span class="caps">Coming later</span><span class="pitch">On her first mission, fifteen-year-old mage hunter Ash finds herself protecting the boy she was sent to kill, who has no idea he can do magic.</span></figcaption>
       </figure>
     </div>
   </section>
