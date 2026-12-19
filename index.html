@@ -111,6 +111,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .js .steps .d2 { transition-delay: 1.9s; }
 .scene.stars::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.8; background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 62%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 41% 11%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 58% 78%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 69% 24%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 83% 57%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 91% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 84%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 76% 90%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 35% 36%, #fff 50%, transparent 51%); animation: twinkle 5s ease-in-out infinite; }
 .scene.stars > * { position: relative; }
+.scene.snowy > canvas.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scene.snowy > p { position: relative; }
 .js .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .js .punch.reveal { transform: scale(0.82); transition-delay: 0.35s; }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -210,6 +212,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  canvas.snow { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
@@ -262,8 +265,9 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
       <p class="punch mid steps"><span class="reveal">At least the locals are friendly.</span> <span class="reveal d1">Most of them.</span> <span class="reveal d2">Some.</span></p>
     </div>
 
-    <div class="scene stars">
-      <p class="punch mid reveal">They explain away the lack of snow with scientific words like <b>“microclimate.”</b></p>
+    <div class="scene snowy">
+      <canvas class="snow" aria-hidden="true"></canvas>
+      <p class="punch mid reveal">They explain away the lack of snow with scientific words like <b id="dry">“microclimate.”</b></p>
     </div>
 
     <div class="scene stars">
@@ -384,6 +388,49 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
     else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(done, function () {}); }
   });
 
+
+  // Snow on the "microclimate" screen. It falls everywhere except on the word itself.
+  var canvas = document.querySelector('canvas.snow'), dry = document.getElementById('dry');
+  if (calm || !canvas || !canvas.getContext || !('IntersectionObserver' in window)) return;
+  var ctx = canvas.getContext('2d'), flakes = [], w = 0, h = 0, running = false;
+  function size() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    var n = Math.round(Math.min(260, w * h / 3800));
+    flakes = [];
+    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, v: 0.5 + Math.random() * 1.4, p: Math.random() * 6.28, s: 0 });
+  }
+  function tick() {
+    if (!running) return;
+    var c = canvas.getBoundingClientRect(), b = dry.getBoundingClientRect();
+    var cx = b.left - c.left + b.width / 2, cy = b.top - c.top + b.height / 2;
+    var rx = b.width / 2 + 26, ry = b.height / 2 + 22;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v; f.p += 0.012; f.x += Math.sin(f.p) * 0.45;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; f.s = 0; }
+      var dy = (f.y - cy) / ry;
+      if (dy > -1 && dy < 1) {
+        var edge = rx * Math.sqrt(1 - dy * dy), dx = f.x - cx;
+        if (dx > -edge && dx < edge) {
+          if (!f.s) f.s = dx < 0 ? -1 : 1;
+          f.x += (cx + f.s * edge - f.x) * 0.35;
+        }
+      } else { f.s = 0; }
+      ctx.globalAlpha = 0.35 + f.r / 6;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  size(); window.addEventListener('resize', size);
+  new IntersectionObserver(function (entries) {
+    var on = entries[0].isIntersecting;
+    if (on && !running) { running = true; requestAnimationFrame(tick); }
+    if (!on) running = false;
+  }, { threshold: 0.01 }).observe(canvas);
 })();
 </script>
 </body>
