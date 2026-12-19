@@ -104,19 +104,60 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .punch.mid b { color: var(--sun); font-style: italic; white-space: nowrap; }
 .punch.last { font-size: clamp(2.7rem, 11.5vw, 8rem); line-height: 1; max-width: 9em; font-weight: 700; font-style: italic; color: var(--red); text-shadow: 0 0 0.6em rgba(232, 90, 48, 0.6); }
 .say.big { font-size: clamp(1.45rem, 5.2vw, 2.3rem); line-height: 1.35; max-width: 26em; }
+.scene { overflow: hidden; }
+.scene > p { position: relative; z-index: 1; }
+/* Words arrive one at a time */
+.js .split.reveal { opacity: 1; transform: none; }
+.js .split .w { display: inline-block; opacity: 0; transform: translateY(0.7em) rotate(5deg); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); transition-delay: calc(var(--i) * 75ms + var(--x, 0ms)); }
+.js .split.in .w { opacity: 1; transform: none; }
+/* Sunbeams behind the first line */
+.burst { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; border-radius: 50%; background: repeating-conic-gradient(rgba(232, 90, 48, 0.2) 0 5deg, transparent 5deg 15deg); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 42%); mask-image: radial-gradient(circle, #000 0, transparent 42%); animation: spin 70s linear infinite; pointer-events: none; }
+.sunny { color: var(--sun); font-style: italic; animation: glow 2.6s ease-in-out infinite; }
+@keyframes glow { 50% { text-shadow: 0 0 0.5em rgba(232, 90, 48, 0.95), 0 0 1.2em rgba(232, 90, 48, 0.5); } }
+/* Silver lining shimmers */
+.silver { font-weight: 700; white-space: nowrap; background: linear-gradient(100deg, #9fb0a4 0%, #9fb0a4 38%, #fff 50%, #9fb0a4 62%, #9fb0a4 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: shimmer 2.8s linear infinite; }
+@keyframes shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+/* The punchline lands hard */
+.js .punch.slam.reveal { transform: none; transition: opacity 0.2s ease 1.5s; }
+.js .punch.slam em { display: block; transform: scale(2.6) rotate(-6deg); transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 1.5s; }
+.js .punch.slam.in em { transform: none; }
+.scene:has(.slam.in) { animation: shake 0.45s 1.85s; }
+@keyframes shake { 15% { transform: translate(-9px, 5px); } 30% { transform: translate(8px, -6px); } 45% { transform: translate(-6px, -3px); } 60% { transform: translate(5px, 4px); } 80% { transform: translate(-2px, 1px); } }
+.unravel { white-space: nowrap; }
+.unravel i { display: inline-block; font-style: inherit; }
+.slam.in .unravel i { animation: unravel 3.2s calc(2.6s + var(--i) * 90ms) ease-in-out infinite alternate both; }
+@keyframes unravel { from { transform: none; } to { transform: translateY(calc(var(--i) * var(--i) * 0.0075em)) rotate(calc(var(--i) * 3.2deg)); } }
+/* Three stamps */
+.js .split .tick { position: relative; transform: scale(2.4) rotate(-7deg); color: var(--sun); font-weight: 700; white-space: nowrap; }
+.tick::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 0.09em; background: var(--sun); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; transition-delay: calc(var(--x) + 0.9s); }
+.split.in .tick::after { transform: scaleX(1); }
+/* Eyes in the dark */
+.scene > .eyes { position: absolute; inset: 0; pointer-events: none; }
+.eyes i { position: absolute; width: 0.6rem; height: 0.32rem; border-radius: 50%; background: #e6f0c0; box-shadow: 1.2rem 0 0 #e6f0c0; filter: drop-shadow(0 0 0.4rem rgba(230, 240, 192, 0.8)); opacity: 0; scale: var(--s); transition: opacity 1.4s ease; transition-delay: var(--d); }
+.eyes.red i { background: #ff6a3c; box-shadow: 1.2rem 0 0 #ff6a3c; filter: drop-shadow(0 0 0.45rem rgba(255, 90, 40, 0.9)); }
+.scene:has(.d2.in) .eyes i, .scene:has(.punch.last.in) .eyes i { opacity: 0.95; animation: blink 5.5s var(--d) infinite; }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.06); } }
+.js .steps .d2.in { animation: shiver 0.12s 3s 14 alternate; }
+@keyframes shiver { to { transform: translateX(3px); } }
+/* The word hums */
+#dry { animation: glow 2.2s ease-in-out infinite; }
+/* Last line: a pulse in the dark */
+.scene > .dread { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(232, 90, 48, 0.42), transparent 62%); animation: throb 2.2s ease-in-out infinite; }
+@keyframes throb { 0%, 100% { opacity: 0.25; transform: scale(0.9); } 12% { opacity: 1; transform: scale(1.06); } 24% { opacity: 0.45; transform: scale(0.96); } 36% { opacity: 0.9; transform: scale(1.03); } }
+@keyframes creep { to { transform: scale(1.1); } }
 .steps span { display: block; }
 .steps .d1 { color: var(--silver); font-size: 0.78em; margin-top: 0.35em; }
 .steps .d2 { color: var(--red); font-size: 0.6em; margin-top: 0.5em; font-style: italic; }
 .js .steps .d1 { transition-delay: 0.9s; }
 .js .steps .d2 { transition-delay: 1.9s; }
 .scene.stars::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.8; background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 62%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 41% 11%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 58% 78%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 69% 24%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 83% 57%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 91% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 84%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 76% 90%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 35% 36%, #fff 50%, transparent 51%); animation: twinkle 5s ease-in-out infinite; }
-.scene.stars > * { position: relative; }
+.scene.stars > p { position: relative; }
 .scene.snowy > canvas.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .scene.snowy > p { position: relative; }
 .js .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .js .punch.reveal { transform: scale(0.82); transition-delay: 0.35s; }
 .js .reveal.in { opacity: 1; transform: none; }
-.js .punch.last.in { animation: flicker 3.2s 1.4s infinite; }
+.js .punch.last.in { animation: flicker 3.2s 1.4s infinite, creep 7s 1.2s ease-in-out infinite alternate; }
 @keyframes flicker { 0%, 100%, 7%, 11% { opacity: 1; } 5% { opacity: 0.35; } 9% { opacity: 0.6; } 60% { opacity: 1; } 61% { opacity: 0.45; } 62% { opacity: 1; } }
 
 .lights { position: absolute; inset: 0 0 auto 0; height: 3.4rem; display: flex; justify-content: space-around; align-items: flex-start; padding: 0 2%; border-top: 2px solid #0f3d31; }
@@ -246,25 +287,29 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   <section class="story" id="story" aria-label="About Climate">
     <div class="scene">
       <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="punch mid reveal">Another sunny holiday season in the Pacific Northwest town of Chilnuk.</p>
+      <div class="burst" aria-hidden="true"></div>
+      <p class="punch mid reveal split">Another <span class="sunny" data-unit>sunny</span> holiday season in the Pacific Northwest town of Chilnuk.</p>
     </div>
 
     <div class="scene">
-      <p class="say big reveal">Michael Loomis can’t decide if the bizarrely pleasant weather is a silver lining</p>
-      <p class="punch mid sun-c reveal"><em>...or another punchline in the cruel joke his unraveling life has become.</em></p>
+      <p class="say big reveal split">Michael Loomis can’t decide if the bizarrely pleasant weather is a <span class="silver" data-unit>silver lining</span></p>
+      <p class="punch mid sun-c reveal slam"><em>...or another punchline in the cruel joke his <span class="unravel">unraveling</span> life has become.</em></p>
     </div>
 
     <div class="scene">
-      <p class="say big reveal">Moving back in with mom at thirty, unemployed, no girlfriend.</p>
+<div class="eyes" aria-hidden="true"><i style="left:7%;top:12%;--d:2.6s;--s:1"></i><i style="left:84%;top:9%;--d:3.1s;--s:0.8"></i><i style="left:12%;top:84%;--d:3.5s;--s:0.7"></i><i style="left:80%;top:88%;--d:2.9s;--s:1"></i><i style="left:46%;top:5%;--d:4.0s;--s:0.6"></i></div>
+      <p class="say big reveal split">Moving back in with mom at <span class="tick" data-unit style="--x:500ms">thirty,</span> <span class="tick" data-unit style="--x:1000ms">unemployed,</span> <span class="tick" data-unit style="--x:1500ms">no girlfriend.</span></p>
       <p class="punch mid steps"><span class="reveal">At least the locals are friendly.</span> <span class="reveal d1">Most of them.</span> <span class="reveal d2">Some.</span></p>
     </div>
 
     <div class="scene snowy">
       <canvas class="snow" aria-hidden="true"></canvas>
-      <p class="punch mid reveal">They explain away the lack of snow with scientific words like <b id="dry">“microclimate.”</b></p>
+      <p class="punch mid reveal split">They explain away the lack of snow with scientific words like <b id="dry" data-unit style="--x:500ms">“microclimate.”</b></p>
     </div>
 
     <div class="scene stars">
+      <div class="dread" aria-hidden="true"></div>
+      <div class="eyes red" aria-hidden="true"><i style="left:6%;top:10%;--d:1.6s;--s:1"></i><i style="left:22%;top:20%;--d:2.3s;--s:0.6"></i><i style="left:70%;top:7%;--d:1.9s;--s:0.8"></i><i style="left:88%;top:18%;--d:2.8s;--s:1"></i><i style="left:4%;top:45%;--d:3.2s;--s:0.7"></i><i style="left:90%;top:52%;--d:2.1s;--s:0.9"></i><i style="left:10%;top:80%;--d:2.6s;--s:1"></i><i style="left:30%;top:90%;--d:3.4s;--s:0.6"></i><i style="left:62%;top:86%;--d:1.8s;--s:0.8"></i><i style="left:85%;top:82%;--d:3.0s;--s:1"></i><i style="left:48%;top:6%;--d:3.7s;--s:0.5"></i><i style="left:52%;top:94%;--d:4.0s;--s:0.5"></i></div>
       <p class="punch last reveal">They try explaining away a lot more.</p>
     </div>
   </section>
@@ -350,13 +395,43 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   root.classList.add('js');
   var calm = false; // Owner's choice: effects play on every device
 
+  // Break chosen lines into words so they can arrive one at a time
+  document.querySelectorAll('.split').forEach(function (el) {
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function (bit) {
+            if (!bit) return;
+            if (/^\s+$/.test(bit)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', n++); s.textContent = bit; frag.appendChild(s);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) {
+          if (c.hasAttribute('data-unit')) { c.classList.add('w'); c.style.setProperty('--i', n++); } else walk(c);
+        }
+      });
+    })(el);
+  });
+  document.querySelectorAll('.unravel').forEach(function (el) {
+    var word = el.textContent; el.textContent = ''; el.setAttribute('aria-label', word);
+    word.split('').forEach(function (ch, i) { var s = document.createElement('i'); s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); s.textContent = ch; el.appendChild(s); });
+  });
+
   // Lines appear as you reach them
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !calm) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.35 });
-    items.forEach(function (el) { io.observe(el); });
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        // A stepped line starts all its parts together, so the pauses between them are seen
+        if (e.target.classList.contains('steps')) e.target.querySelectorAll('.reveal').forEach(function (s) { s.classList.add('in'); });
+      });
+    }, { threshold: 0.6, rootMargin: '0px 0px -18% 0px' });
+    items.forEach(function (el) { if (!el.parentNode.classList.contains('steps')) io.observe(el); });
+    document.querySelectorAll('.steps').forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
