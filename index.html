@@ -59,7 +59,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 
 /* Hero: a sunny day */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 6rem 1.25rem 13rem; color: var(--navy); background: linear-gradient(180deg, var(--sky) 0%, #8fd2f6 55%, var(--sky-low) 80%, #fff1bf 100%); }
-.sun { position: absolute; top: 9%; right: 8%; width: 30vmin; height: 30vmin; border-radius: 50%; background: radial-gradient(circle, #fff7c9 0%, var(--sun) 45%, #ffb21f 100%); box-shadow: 0 0 9vmin 4vmin rgba(255, 221, 110, 0.75), 0 0 28vmin 14vmin rgba(255, 236, 160, 0.4); animation: pulse 5s ease-in-out infinite; }
+.sun { position: absolute; top: 9%; right: 8%; width: 30vmin; height: 30vmin; border-radius: 50%; background: radial-gradient(circle, #fff7c9 0%, var(--sun) 45%, #ffb21f 100%); box-shadow: 0 0 9vmin 4vmin rgba(255, 221, 110, 0.75), 0 0 28vmin 14vmin rgba(255, 236, 160, 0.4); animation: pulse 5s ease-in-out infinite; translate: 0 calc(var(--p, 0) * 62vh); }
 .sun::before { content: ""; position: absolute; inset: -75%; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 244, 190, 0.55) 0 6deg, transparent 6deg 20deg); -webkit-mask: radial-gradient(circle, transparent 34%, #000 36%, transparent 70%); mask: radial-gradient(circle, transparent 34%, #000 36%, transparent 70%); animation: spin 60s linear infinite; }
 @keyframes pulse { 50% { transform: scale(1.05); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -82,6 +82,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .down::after { content: ""; width: 0.8rem; height: 0.8rem; border-right: 2px solid var(--sun); border-bottom: 2px solid var(--sun); transform: rotate(45deg); animation: bob 1.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(0.4rem) rotate(45deg); } }
 
+/* Sunset as you scroll, and drifting clouds */
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #2a1a4a 0%, #a8385a 42%, #f2853a 72%, #ffd27a 100%); opacity: calc(var(--p, 0) * 1.25); pointer-events: none; }
+.hero-in { translate: 0 calc(var(--p, 0) * -9vh); }
+.cloud { position: absolute; z-index: 1; width: 11rem; height: 3rem; border-radius: 3rem; background: #fff; opacity: 0.85; box-shadow: 3rem -1.4rem 0 0.4rem #fff, 6.2rem -0.5rem 0 -0.2rem #fff; animation: drift 80s linear infinite; left: -16rem; }
+.cloud.c1 { top: 24%; }
+.cloud.c2 { top: 52%; scale: 0.6; opacity: 0.7; animation-duration: 115s; animation-delay: -50s; }
+.cloud.c3 { top: 11%; scale: 0.45; opacity: 0.6; animation-duration: 140s; animation-delay: -95s; }
+@keyframes drift { to { transform: translateX(calc(100vw + 34rem)); } }
+
 /* The story: into the dark */
 .story { position: relative; background: linear-gradient(180deg, var(--night) 0%, #0a1826 30%, #070c15 62%, var(--black) 82%, #170306 100%); }
 .scene { position: relative; min-height: 92vh; min-height: 92svh; display: grid; align-content: center; justify-items: center; gap: clamp(1.6rem, 5vh, 3rem); padding: 5rem 1.4rem; text-align: center; }
@@ -89,7 +98,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .punch { font-size: clamp(2.5rem, 12vw, 7.5rem); line-height: 1; text-wrap: balance; }
 .punch.sun-c { color: var(--sun); }
 .punch.red-c { color: var(--red); text-shadow: 0 0 1.2em rgba(224, 22, 43, 0.55); }
-.punch.you { font-size: clamp(4.6rem, 23vw, 18rem); color: var(--red); text-shadow: 0 0 0.5em rgba(224, 22, 43, 0.7); }
+.punch.you { font-size: clamp(4.6rem, 26vw, 18rem); color: var(--red); text-shadow: 0 0 0.5em rgba(224, 22, 43, 0.7); }
 .js .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .js .punch.reveal { transform: scale(0.82); transition-delay: 0.35s; }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -212,6 +221,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
 <main id="main">
   <section class="hero" id="top">
     <div class="sun" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div>
     <div class="postmark" aria-hidden="true"><small>Coming</small><b>Jan 1</b><small>2027</small></div>
     <div class="hero-in">
       <p class="caps">Calvello Press presents</p>
@@ -343,6 +353,18 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // The sun goes down as you scroll away from the top
+  var hero = document.getElementById('top'), queued = false;
+  function sunset() {
+    queued = false;
+    var p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
+    hero.style.setProperty('--p', p.toFixed(3));
+  }
+  if (!calm) {
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(sunset); } }, { passive: true });
+    sunset();
   }
 
   // Share button
