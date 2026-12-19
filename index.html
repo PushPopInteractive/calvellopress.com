@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate by Ian Calvello · Calvello Press</title>
+<meta name="description" content="Climate, a novel by Ian Calvello. Three hundred days of sunshine a year. In Washington. Hardcover from Calvello Press, planned for January 1, 2027.">
+<link rel="canonical" href="https://calvellopress.com/">
+<meta name="theme-color" content="#0f2a1c">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Calvello Press">
+<meta property="og:title" content="Climate by Ian Calvello">
+<meta property="og:description" content="Three hundred days of sunshine a year. In Washington. A novel from Calvello Press.">
+<meta property="og:url" content="https://calvellopress.com/">
+<meta property="og:image" content="https://calvellopress.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Climate, a novel by Ian Calvello, from Calvello Press">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --evergreen: #0f2a1c;
+  --evergreen-deep: #0a1f14;
+  --evergreen-lift: #173a28;
+  --ivory: #f3ecd9;
+  --silver: #c9d3d6;
+  --gold: #d6b972;
+  --serif: Baskerville, "Baskerville Old Face", "Libre Baskerville", "Hoefler Text", Garamond, Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 90% 50rem at 50% 0, var(--evergreen-lift), transparent 70%),
+    var(--evergreen);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+cite { font-style: italic; }
+a { color: var(--gold); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ivory); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--ivory); color: var(--evergreen); padding: 0.5rem 1rem; z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+/* Header */
+.site-header {
+  max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.5rem 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.brand {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--silver); text-decoration: none;
+  text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.8125rem;
+}
+.brand img { width: 2.6rem; }
+.site-header nav { display: flex; gap: 1.5rem; }
+.site-header nav a {
+  color: var(--silver); text-decoration: none;
+  text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8125rem;
+  padding: 0.5rem 0;
+}
+.site-header nav a cite { font-style: normal; }
+.site-header nav a:hover, .brand:hover { color: var(--ivory); }
+
+/* Hero */
+.hero {
+  max-width: 68rem; margin: 0 auto; padding: 3rem 1.5rem 4rem;
+  display: grid; gap: 3rem; align-items: center; justify-items: center; text-align: center;
+}
+.cover, .cover-art {
+  width: min(19rem, 78vw); aspect-ratio: 2 / 3;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  border-radius: 2px 5px 5px 2px;
+}
+.cover {
+  background: linear-gradient(160deg, #1b4630, var(--evergreen-deep) 75%);
+  padding: 0.8rem;
+}
+.cover-inner {
+  height: 100%; border: 1px solid rgba(214, 185, 114, 0.6);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.5rem 1rem;
+}
+.cover-inner p { margin: 0; }
+.cover-title {
+  font-size: clamp(1.9rem, 9vw, 2.5rem); letter-spacing: 0.24em; margin-right: -0.24em !important;
+  text-transform: uppercase; color: var(--ivory); line-height: 1.2; padding-top: 2.2rem;
+}
+.cover-rule { width: 3.5rem; border-top: 1px solid var(--gold); margin: 1.1rem 0 0.9rem !important; }
+.cover-sub { font-style: italic; color: var(--silver); font-size: 1.05rem; }
+.cover-author {
+  margin-top: auto !important; text-transform: uppercase; letter-spacing: 0.24em;
+  font-size: 0.875rem; color: var(--gold); padding-bottom: 1.2rem;
+}
+.flake { width: 1.9rem; height: 1.9rem; color: var(--silver); flex: none; }
+.flake.small { width: 1.1rem; height: 1.1rem; opacity: 0.75; }
+.cover-inner > .flake:first-child { margin-top: auto; }
+
+.eyebrow {
+  margin: 0; text-transform: uppercase; letter-spacing: 0.22em;
+  font-size: 0.8125rem; color: var(--silver);
+}
+h1 {
+  margin: 0.4rem 0 1.2rem; font-weight: 400; line-height: 1.05;
+  font-size: clamp(3.25rem, 13vw, 6rem); letter-spacing: 0.02em;
+}
+.hook { margin: 0 0 1.6rem; font-size: clamp(1.35rem, 5vw, 1.75rem); line-height: 1.35; }
+.hook strong { color: var(--gold); }
+.release { margin: 0 0 2rem; color: var(--silver); font-size: 1rem; line-height: 1.7; }
+.button {
+  display: inline-block; padding: 0.8rem 1.6rem;
+  border: 1px solid var(--gold); border-radius: 2px;
+  color: var(--ivory); text-decoration: none; letter-spacing: 0.04em;
+  transition: background-color 0.15s, color 0.15s;
+}
+.button:hover { background: var(--gold); color: var(--evergreen-deep); }
+
+/* Ornament */
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  max-width: 22rem; margin: 0 auto; padding: 0 1.5rem;
+}
+.ornament span { flex: 1; border-top: 1px solid rgba(214, 185, 114, 0.5); }
+.ornament .flake { width: 1.25rem; height: 1.25rem; }
+
+/* Shared section label */
+.label {
+  margin: 0 0 2rem; font-weight: 400; font-size: 0.875rem;
+  text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold);
+}
+
+/* Blurb */
+.blurb { max-width: 36rem; margin: 0 auto; padding: 4.5rem 1.5rem; text-align: center; }
+.blurb p { margin: 0 0 1.4rem; text-wrap: pretty; }
+.blurb .lead { font-size: clamp(1.4rem, 5.5vw, 1.8rem); line-height: 1.35; margin-bottom: 2rem; }
+.blurb .beat { color: var(--gold); font-size: 1.3rem; margin-bottom: 1.8rem; }
+.blurb .beat.last { font-size: 2rem; margin: 2rem 0 0; }
+
+.facts {
+  margin: 4rem 0 0; padding: 1.5rem 0 0; text-align: left;
+  border-top: 1px solid rgba(201, 211, 214, 0.25); font-size: 1rem;
+}
+.facts div {
+  display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(201, 211, 214, 0.12);
+}
+.facts dt { color: var(--silver); }
+.facts dd { margin: 0; text-align: right; }
+
+/* Author */
+.author {
+  max-width: 56rem; margin: 0 auto; padding: 4.5rem 1.5rem 5rem;
+  display: grid; gap: 2.5rem; justify-items: center;
+}
+.portrait {
+  width: min(17rem, 70vw); border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 8px var(--evergreen), 0 0 0 9px rgba(214, 185, 114, 0.35);
+}
+.author .label { text-align: center; }
+.author p { margin: 0 0 1.2rem; max-width: 34rem; text-wrap: pretty; }
+.author .music { margin-top: 2rem; font-size: 1rem; color: var(--silver); }
+
+/* Footer */
+.site-footer {
+  background: var(--evergreen-deep); text-align: center; padding: 3.5rem 1.5rem 2.5rem;
+  color: var(--silver); font-size: 0.875rem; letter-spacing: 0.08em;
+}
+.site-footer img { width: 9.5rem; margin: 0 auto 1.5rem; }
+.site-footer p { margin: 0; }
+
+@media (min-width: 52rem) {
+  .hero {
+    grid-template-columns: auto 1fr; gap: 5rem; padding: 5rem 2.5rem 6.5rem;
+    text-align: left; justify-items: start;
+  }
+  .cover, .cover-art { width: 21rem; }
+  .author { grid-template-columns: auto 1fr; gap: 4rem; align-items: start; justify-items: start; }
+  .author .label { text-align: left; }
+  .site-header { padding: 2rem 2.5rem 0; }
+}
+
+@media (max-width: 26rem) {
+  .brand span { display: none; }
+  .facts div { flex-direction: column; gap: 0; }
+  .facts dd { text-align: left; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .site-header nav, .button, .skip { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="flake" viewBox="-12 -12 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <g id="arm"><path d="M0 0V-10M0-6l-2.6-2.4M0-6l2.6-2.4M0-3l-1.6-1.5M0-3l1.6-1.5"/></g>
+      <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/>
+      <use href="#arm" transform="rotate(300)"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Calvello Press, top of page">
+    <img src="assets/mark.png" width="179" height="192" alt="">
+    <span>Calvello Press</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#climate"><cite>Climate</cite></a>
+    <a href="#author">Author</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <!--
+      COVER SLOT. Until the final front cover arrives this shows a type-only title panel.
+      To add the cover: save it as assets/climate-cover.jpg (about 900px wide),
+      then replace the whole <div class="cover"> … </div> below with:
+      <img class="cover-art" src="assets/climate-cover.jpg" width="900" height="1350"
+           alt="Front cover of Climate by Ian Calvello">
+    -->
+    <div class="cover" role="img" aria-label="Title panel: Climate, a novel by Ian Calvello">
+      <div class="cover-inner" aria-hidden="true">
+        <svg class="flake"><use href="#flake"/></svg>
+        <p class="cover-title">Climate</p>
+        <p class="cover-rule"></p>
+        <p class="cover-sub">A Novel</p>
+        <p class="cover-author">Ian Calvello</p>
+        <svg class="flake small"><use href="#flake"/></svg>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <p class="eyebrow">A novel by Ian Calvello</p>
+      <h1>Climate</h1>
+      <p class="hook"><em>Three hundred days of sunshine a year.</em><br><strong><em>In Washington.</em></strong></p>
+      <p class="release">Hardcover · Planned for January 1, 2027<br>US $24.95 · ISBN 979-8-9834309-0-7</p>
+      <p><a class="button" href="#climate">Read about <cite>Climate</cite></a></p>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><span></span><svg class="flake"><use href="#flake"/></svg><span></span></div>
+
+  <section class="blurb" id="climate" aria-labelledby="climate-h">
+    <h2 id="climate-h" class="label">Climate</h2>
+
+    <p class="lead"><em>Three hundred days of sunshine a year.</em><br><strong><em>In Washington.</em></strong></p>
+
+    <p>Michael Loomis is thirty, unemployed, and living with his mother again. Moving to the small town of Chilnuk wasn’t exactly his idea of a fresh start. But there’s a girl he likes, a job he can tolerate, and a four-year-old sister who thinks the world of him.</p>
+
+    <p class="beat"><strong><em>Things could be worse.</em></strong></p>
+
+    <p>The locals have a perfectly reasonable explanation for the unusually pleasant weather.</p>
+
+    <p class="beat"><strong><em>A microclimate.</em></strong></p>
+
+    <p>They have an explanation for the mutilated remains of a waitress found in the local diner the morning after Christmas, too.</p>
+
+    <p class="beat"><strong><em>A bear.</em></strong></p>
+
+    <p>But before she died, Clara recognized whoever walked through that door.</p>
+
+    <p class="beat last"><strong><em>“You.”</em></strong></p>
+
+    <dl class="facts">
+      <div><dt>Format</dt><dd>Hardcover</dd></div>
+      <div><dt>Planned publication</dt><dd>January 1, 2027</dd></div>
+      <div><dt>List price</dt><dd>US $24.95</dd></div>
+      <div><dt>ISBN</dt><dd>979-8-9834309-0-7</dd></div>
+      <div><dt>Publisher</dt><dd>Calvello Press</dd></div>
+      <div><dt>Front cover and spine art</dt><dd>Rowan Calvello</dd></div>
+      <div><dt>Back cover art</dt><dd>Itzel Martinez</dd></div>
+    </dl>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><span></span><svg class="flake"><use href="#flake"/></svg><span></span></div>
+
+  <section class="author" id="author" aria-labelledby="author-h">
+    <img class="portrait" src="assets/ian-calvello.jpg" width="640" height="640" loading="lazy"
+         alt="Ian Calvello in sunglasses, smiling and looking down, with a sunset over the ocean behind him">
+    <div>
+      <h2 id="author-h" class="label">About the Author</h2>
+      <p>Ian Calvello is a novelist, musician, and software developer who lives in the Santa Cruz Mountains of Northern California with his family.</p>
+      <p>His writing explores the extraordinary through the lives of ordinary people, blending elements of mystery, fantasy, horror, and the occasional bit of mayhem, with a deeply human appreciation for the relationships that define us.</p>
+      <p>Calvello completed <cite>Climate</cite> in 2011, followed by two distinctly different novels, <cite>Acorn</cite> and <cite>Ringbreaker</cite>.</p>
+      <p class="music">Music: <a href="https://iancalvello.com" rel="noopener">iancalvello.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="assets/logo.png" width="640" height="604" loading="lazy"
+       alt="Calvello Press logo: a hare and a small dragon touching noses on top of a book">
+  <p>© 2026 Calvello Press</p>
+</footer>
+</body>
+</html>
