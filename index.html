@@ -276,16 +276,9 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   <section class="book" id="book" aria-labelledby="book-h">
     <div class="book-in">
       <div class="cover-wrap">
-        <!--
-          COVER SLOT. Until the final front cover arrives this shows a type-only title panel.
-          To add the cover: save it as assets/climate-cover.jpg (about 900px wide),
-          then replace the whole <div class="cover"> … </div> below with:
-          <img class="cover-art" src="assets/climate-cover.jpg" width="900" height="1350"
-               alt="Front cover of Climate by Ian Calvello">
-        -->
-        <div class="cover" role="img" aria-label="Title panel: Climate, a novel by Ian Calvello">
-          <b aria-hidden="true">Climate</b><i aria-hidden="true">a novel</i><u aria-hidden="true">Ian Calvello</u>
-        </div>
+        <!-- Front cover. Original lives in covers/climate.webp; replace that file and rebuild to change it. -->
+        <img class="cover-art" src="assets/climate-cover.jpg" width="640" height="960"
+             alt="Front cover of Climate by Ian Calvello: jagged black, orange and green pines under an orange sun">
       </div>
       <div>
         <p class="caps coming">The hardcover</p>
@@ -314,7 +307,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
     <p class="lede"><cite>Climate</cite> comes first. <cite>Acorn</cite> and <cite>Ringbreaker</cite> are written and waiting.</p>
     <div class="shelf">
       <figure>
-        <div class="spine climate" aria-hidden="true">Climate</div>
+        <img class="spine art" src="assets/climate-cover.jpg" width="640" height="960" loading="lazy" alt="Cover of Climate by Ian Calvello">
         <figcaption><cite>Climate</cite><span class="caps">January 1, 2027</span><span class="pitch">Three hundred days of sunshine a year. In Washington.</span></figcaption>
       </figure>
       <figure>
