@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Climate by Ian Calvello · Calvello Press</title>
-<meta name="description" content="Climate, a novel by Ian Calvello. Three hundred days of sunshine a year. In Washington. Hardcover from Calvello Press, planned for January 1, 2027.">
+<meta name="description" content="Climate, a novel by Ian Calvello. Three hundred days of sunshine a year. In Washington. Get the ebook directly from Calvello Press and listen to an audiobook sample.">
 <link rel="canonical" href="https://calvellopress.com/">
 <meta name="theme-color" content="#1a2421">
 <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
@@ -251,6 +251,47 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   .spine.ring { font-size: 0.58rem; }
   .actions .btn { width: 100%; text-align: center; }
 }
+
+/* Direct editions */
+.bar nav .date { background:var(--sun); color:var(--black); padding:.45rem .85rem; }
+.bar nav .date:hover { background:var(--ivory); color:var(--black); }
+.book-in { grid-template-columns:minmax(0,1fr); gap:2.5rem; }
+.purchase { width:100%; max-width:32rem; min-width:0; }
+.editions { display:grid; gap:.7rem; margin:1.65rem 0 1rem; }
+.edition { display:flex; align-items:center; justify-content:space-between; gap:.6rem; background:#101f1bcc; border:1px solid #9dbca083; border-radius:5px; text-align:left; padding:.98rem 1.15rem; text-decoration:none; color:var(--ivory); line-height:1.2; }
+.edition strong { display:block; font-size:clamp(1.25rem,3vw,1.55rem); }
+.edition small,.checkout,.listen figcaption { display:block; font:normal .92rem/1.4 var(--caps); letter-spacing:.015em; margin-top:.25rem; color:var(--silver); }
+.edition b { font:600 1.15rem var(--caps); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.edition b span { color:var(--sun); margin-left:.4em; }
+.edition.pair { background:var(--cream); border-color:var(--cream); color:var(--black); }
+.pair small, .pair b span { color:#164437; }
+a.edition:hover, a.edition:focus-visible { background:var(--ivory); color:var(--black); }
+a.edition:is(:hover,:focus-visible) small { color:#164437; }
+.listen { margin:1.6rem 0; text-align:left; }
+.listen figcaption { margin:0 0 .65rem; color:var(--ivory); }
+.listen audio { display:block; width:100%; height:44px; }
+.purchase details { border-block:1px solid #bac9af55; padding:1rem 0; margin-top:1.2rem; }
+.purchase summary { cursor:pointer; color:var(--cream); }
+.purchase .facts { margin-top:1rem; }
+.purchase .actions { margin-top:1rem; }
+#share { background:none; border:none; text-decoration:underline; text-underline-offset:4px; color:var(--silver); font:inherit; cursor:pointer; padding:.75rem 0; }
+#share:hover { color:var(--ivory); }
+@media (min-width:54rem) {
+  .book-in { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(2rem,7vw,5.5rem); }
+  .cover-wrap { min-width:0; justify-self:center; }
+  .book h2 { font-size:clamp(4rem,8.1vw,6.5rem); }
+}
+@media (max-width:53.99rem) {
+  .purchase { grid-row:1; }
+  .book { padding-top:5.4rem; }
+}
+@media (max-width:26rem) {
+  .edition { padding:.85rem .7rem; }
+  .edition b { font-size:1rem; }
+  .edition small { font-size:.84rem; }
+  .edition b span { margin-left:.12em; }
+  .book h2 { font-size:13vw; }
+}
 </style>
 </head>
 <body>
@@ -262,10 +303,10 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
     <span>Calvello Press</span>
   </a>
   <nav class="caps" aria-label="Sections">
-    <a href="#book">The book</a>
+    <a href="#story">Story</a>
     <a class="hide-s" href="#more">More books</a>
     <a class="hide-s" href="#author">Author</a>
-    <span class="date">Jan 1, 2027</span>
+    <a class="date" href="#book">Buy Climate</a>
   </nav>
 </header>
 
@@ -273,7 +314,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
   <section class="hero" id="top">
     <div class="sun" aria-hidden="true"></div>
     <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div>
-    <div class="postmark" aria-hidden="true"><small>Coming</small><b>Jan 1</b><small>2027</small></div>
+    <div class="postmark" aria-hidden="true"><small>Read</small><b>or</b><small>Listen</small></div>
     <div class="hero-in">
       <p class="caps">Calvello Press presents</p>
       <h1>Climate</h1>
@@ -326,10 +367,19 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
         <img class="cover-art" src="assets/climate-cover.jpg" width="640" height="960"
              alt="Front cover of Climate by Ian Calvello: jagged black, orange and green pines under an orange sun">
       </div>
-      <div>
-        <p class="caps coming">The hardcover</p>
+      <div class="purchase">
+        <p class="caps coming">Buy direct from Calvello Press</p>
         <h2 id="book-h">Climate</h2>
-        <p class="when">Coming <b>January 1, 2027</b><br>from Calvello Press.</p>
+        <div class="editions">
+          <a class="edition" href="https://payhip.com/buy?link=BvS20"><span><strong>Ebook</strong><small>EPUB</small></span><b>$5.99<span aria-hidden="true"> →</span></b></a>
+        </div>
+        <p class="checkout">Price in USD · Ebook delivered by Payhip</p>
+        <figure class="listen">
+          <figcaption>Listen to a sample (3:23) · Narrated by Jonathan Cade</figcaption>
+          <audio controls preload="metadata" src="climate-sample.mp3" aria-label="Listen to a sample of Climate, 3 minutes 23 seconds"><a href="climate-sample.mp3">Play the sample</a></audio>
+        </figure>
+        <details>
+        <summary>Hardcover · January 1, 2027</summary>
         <dl class="facts">
           <div><dt>Format</dt><dd>Hardcover</dd></div>
           <div><dt>List price</dt><dd>US $24.95</dd></div>
@@ -340,9 +390,10 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
         </dl>
         <div class="actions">
           <a class="btn" href="climate-release.ics" download="climate-release.ics">Remind me on Jan 1</a>
-          <a class="btn ghost" href="mailto:mail@iancalvello.com?subject=Tell%20me%20when%20Climate%20is%20out&amp;body=Please%20email%20me%20when%20Climate%20is%20available.">Email me when it’s out</a>
-          <button class="btn ghost" id="share" type="button">Tell a friend</button>
+          <a class="btn ghost" href="mailto:mail@iancalvello.com?subject=Tell%20me%20when%20Climate%20is%20out%20in%20hardcover&amp;body=Please%20email%20me%20when%20Climate%20is%20available%20in%20hardcover.">Email me when it’s out</a>
         </div>
+        </details>
+        <button id="share" type="button">Tell a friend</button>
       </div>
     </div>
   </section>
@@ -354,7 +405,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
     <div class="shelf">
       <figure>
         <img class="spine art" src="assets/climate-cover.jpg" width="640" height="960" loading="lazy" alt="Cover of Climate by Ian Calvello">
-        <figcaption><cite>Climate</cite><span class="caps">January 1, 2027</span><span class="pitch">Three hundred days of sunshine a year. In Washington.</span></figcaption>
+        <figcaption><cite>Climate</cite><span class="caps">Ebook available</span><span class="pitch">Three hundred days of sunshine a year. In Washington.</span></figcaption>
       </figure>
       <figure>
         <img class="spine art" src="assets/acorn-cover.jpg" width="640" height="960" loading="lazy" alt="Cover of Acorn by Ian Calvello: a red-haired girl reaches toward a boy who is crumbling away, framed by an oak tree at sunset">
