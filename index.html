@@ -266,6 +266,7 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
 .edition small,.checkout,.listen figcaption { display:block; font:normal .92rem/1.4 var(--caps); letter-spacing:.015em; margin-top:.25rem; color:var(--silver); }
 .edition b { font:600 1.15rem var(--caps); white-space:nowrap; font-variant-numeric:tabular-nums; }
 .edition b span { color:var(--sun); margin-left:.4em; }
+.checkout + .edition { margin-top:1.35rem; }
 .edition.pair { background:var(--cream); border-color:var(--cream); color:var(--black); }
 .pair small, .pair b span { color:#164437; }
 a.edition:hover, a.edition:focus-visible { background:var(--ivory); color:var(--black); }
@@ -396,7 +397,8 @@ a.print-format:is(:hover,:focus-visible) :is(small,svg) { color:#164437; }
           <a class="edition" href="https://payhip.com/buy?link=qh8uP"><span><strong>Audiobook</strong><small>M4B + MP3 chapters</small></span><b>$14.99<span aria-hidden="true"> →</span></b></a>
           <a class="edition pair" href="https://payhip.com/buy?link=COWxq"><span><strong>Ebook + audio</strong><small>Both editions · Save $2.99</small></span><b>$17.99<span aria-hidden="true"> →</span></b></a>
         </div>
-        <p class="checkout">Prices in USD · Digital downloads delivered by Payhip</p>
+        <p class="checkout">Prices in USD · Direct downloads via Payhip</p>
+        <a class="edition" href="https://www.amazon.com/dp/B0HXD9J6BH"><span><strong>Kindle ebook</strong><small>Buy on Amazon</small></span><b>$5.99<span aria-hidden="true"> →</span></b></a>
         <!-- Climate print -->
         <div class="print-formats" role="group" aria-label="Print editions">
           <button class="print-format" data-format="hardcover" type="button" disabled><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h15v22H7a3 3 0 0 0-3 3V6a3 3 0 0 1 3-3Zm-3 25a3 3 0 0 0 3 3h15M9 3v22m11 0v6"/></svg><span><strong>Hardcover</strong><small>Coming soon</small></span></button>
