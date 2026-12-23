@@ -181,13 +181,84 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 /* The book */
 .book { background: radial-gradient(ellipse 60rem 40rem at 30% 40%, var(--teal) 0%, #10352c 50%, var(--black) 100%); padding: clamp(5rem, 12vw, 9rem) 1.4rem; }
 .book-in { max-width: 66rem; margin: 0 auto; display: grid; gap: 3.5rem; justify-items: center; text-align: center; }
-.cover-wrap { perspective: 70rem; }
-.cover, .cover-art { width: min(20rem, 76vw); aspect-ratio: 2 / 3; border-radius: 3px 8px 8px 3px; transform: rotateY(-18deg) rotateX(4deg); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); box-shadow: 1.6rem 2rem 3.5rem rgba(0, 0, 0, 0.7), inset 0.5rem 0 0.6rem -0.3rem rgba(0, 0, 0, 0.45); }
-.cover-wrap:hover .cover, .cover-wrap:hover .cover-art { transform: rotateY(-4deg) rotateX(0) scale(1.03); }
-.cover { background: linear-gradient(180deg, var(--sky) 0%, #9bd8f8 46%, #ffe08a 62%, var(--night) 62.2%, var(--black) 100%); color: var(--navy); display: flex; flex-direction: column; align-items: center; padding: 14% 6% 9%; }
-.cover b { font-size: clamp(2.3rem, 11.5vw, 3.2rem); letter-spacing: 0.06em; line-height: 1; text-transform: uppercase; }
-.cover i { margin-top: 0.5rem; font-size: 1.05rem; }
-.cover u { margin-top: auto; text-decoration: none; color: var(--sun); font-family: var(--caps); text-transform: uppercase; letter-spacing: 0.26em; font-weight: 600; font-size: 0.9rem; }
+/* Case laminate hardcover. The three printed panels share the approved flat render. */
+.cover-wrap { width:min(100%,26rem); container-type:inline-size; text-align:center; }
+.turn-book {
+  display:block; position:relative; width:100%; padding:7% 0 8%; border:0;
+  background:none; appearance:none; perspective:108rem; cursor:grab;
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.turn-book::before {
+  content:""; position:absolute; inset:auto 0 0 0; height:10%; pointer-events:none;
+  background:radial-gradient(ellipse, #030906d9, #040e0b70 46%, transparent 70%);
+  transform:translateX(1%) scaleX(var(--shadow,1)); transition:transform .55s;
+}
+.binding {
+  display:block; position:relative; width:90%; aspect-ratio:6.315/9.25; margin:auto;
+  --depth:9.805cqw; --half:calc(var(--depth) / 2);
+  transform-style:preserve-3d; transform:rotateX(var(--pitch,-14deg)) rotateY(var(--angle,28deg));
+  transition:transform .78s cubic-bezier(.22,.68,.21,1);
+}
+.turn-book.dragging { cursor:grabbing; }
+.turn-book.dragging .binding, .turn-book.dragging::before { transition:none; }
+.binding > span {
+  display:block; position:absolute; pointer-events:none;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.case-front,.case-back,.case-spine {
+  background:#142620 url("assets/climate-hardcover.webp") no-repeat;
+  box-shadow:inset 0 1px 1px #ffffff52,inset 0 -2px 2px #0006;
+}
+.case-front,.case-back { inset:0; background-size:225.7% 112.55%; }
+.case-front {
+  transform:translateZ(var(--half)); background-position:94.1% center;
+  border-radius:2px 5px 5px 2px;
+}
+.case-back {
+  transform:rotateY(180deg) translateZ(var(--half)); background-position:5.9% center;
+  border-radius:5px 2px 2px 5px;
+}
+.case-front::after,.case-back::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(90deg,#0006, #ffffff20 1%,transparent 3.3%,#0006 4.9%,#ffffff24 5.9%,transparent 7.5%, transparent 98.8%,#ffffff14 99.4%,#0004),
+    linear-gradient(120deg,#fff1,transparent 40%,#0001);
+}
+.case-back::after { transform:scaleX(-1); }
+.case-spine,.page-edge {
+  width:var(--depth); top:0; bottom:0; left:calc(50% - var(--half));
+}
+.case-spine {
+  transform:rotateY(-90deg) translateZ(45cqw);
+  background-size:2070% 112.55%; background-position:center; border-radius:3px;
+}
+.case-spine::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(90deg,#0009, #fff2 14%, transparent 47%, #0004 87%, #0008);
+}
+.page-edge,.page-top,.page-base {
+  --paper:repeating-linear-gradient(var(--lines,90deg), #d5c8a8 0, #f4e7ca 1px, #efe3c8 2px, #c2b493 3px);
+  background:linear-gradient(var(--lines,90deg),#0005,transparent 25%,transparent 75%,#0004),var(--paper);
+  border:1.05cqw solid #142a22; box-shadow:inset 0 0 3px #0006;
+}
+.page-edge { transform:rotateY(90deg) translateZ(45cqw); border-block-width:.4cqw; }
+.page-top,.page-base {
+  --lines:0deg; height:var(--depth); width:100%; left:0;
+  border-inline-width:.45cqw; border-left-width:1.65cqw;
+}
+.page-top { top:0; transform:translateY(-50%) rotateX(90deg); }
+.page-base { bottom:0; transform:translateY(50%) rotateX(-90deg); }
+.book-views { display:flex; align-items:center; justify-content:center; gap:clamp(.35rem,2vw,1rem); margin-top:.75rem; }
+.book-views svg { width:1.35rem; color:var(--sun); margin-right:.25rem; }
+.book-views button {
+  font:600 .85rem var(--caps); letter-spacing:.075em; text-transform:uppercase;
+  background:none; border:0; color:var(--silver); padding:.75rem .42rem;
+  min-height:44px; cursor:pointer; border-bottom:2px solid transparent;
+}
+.book-views button:hover,.book-views button[aria-pressed=true] { color:var(--ivory); border-bottom-color:var(--sun); }
+@media (prefers-reduced-motion:reduce) {
+  .turn-book .binding,.turn-book::before { transition:none; }
+}
 .book h2 { margin: 0.6rem 0 0; font-size: clamp(3.2rem, 13vw, 6.5rem); line-height: 0.95; text-transform: uppercase; letter-spacing: 0.03em; }
 .book .coming { color: var(--cream); }
 .book .when { margin-top: 1.2rem; font-size: clamp(1.6rem, 6vw, 2.6rem); line-height: 1.15; }
@@ -235,7 +306,6 @@ footer p { font-size: 0.85rem; letter-spacing: 0.08em; }
 @media (min-width: 54rem) {
   .book-in { grid-template-columns: auto 1fr; gap: 5.5rem; text-align: left; justify-items: start; align-items: center; }
   .actions { justify-content: flex-start; }
-  .cover, .cover-art { width: 23rem; }
   .author-in { grid-template-columns: 26rem 1fr; gap: 5rem; align-items: center; }
 }
 @media (max-width: 40rem) {
@@ -384,10 +454,25 @@ a.print-format:is(:hover,:focus-visible) :is(small,svg) { color:#164437; }
 
   <section class="book" id="book" aria-labelledby="book-h">
     <div class="book-in">
-      <div class="cover-wrap">
-        <!-- Front cover. Original lives in covers/climate.webp; replace that file and rebuild to change it. -->
-        <img class="cover-art" src="assets/climate-cover.jpg" width="640" height="960"
-             alt="Front cover of Climate by Ian Calvello: jagged black, orange and green pines under an orange sun">
+      <div class="cover-wrap" role="group" aria-label="Climate hardcover">
+        <button class="turn-book" type="button" aria-label="Front cover of Climate. Turn to the back cover.">
+          <span class="binding" aria-hidden="true">
+            <span class="case-front"></span>
+            <span class="case-back"></span>
+            <span class="case-spine"></span>
+            <span class="page-edge"></span>
+            <span class="page-top"></span>
+            <span class="page-base"></span>
+          </span>
+        </button>
+        <div class="book-views" role="group" aria-label="Choose a view">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10c1.3-4.7 16.8-5.2 18.8.9M21.8 7v4h-4M21 14c-1.3 4.7-16.8 5.2-18.8-.9M2.2 17v-4h4"/>
+          </svg>
+          <button type="button" aria-pressed="true">Front</button>
+          <button type="button" aria-pressed="false">Spine</button>
+          <button type="button" aria-pressed="false">Back</button>
+        </div>
       </div>
       <div class="purchase">
         <p class="caps coming">Buy direct from Calvello Press</p>
@@ -473,6 +558,65 @@ a.print-format:is(:hover,:focus-visible) :is(small,svg) { color:#164437; }
 </footer>
 
 <script>
+// A short tap flips the book. Dragging follows the pointer and snaps to a printed face.
+(function () {
+  const book = document.querySelector('.turn-book');
+  const views = document.querySelectorAll('.book-views button');
+  const angles = [28, 90, 173];
+  const labels = [
+    'Front cover of Climate. Turn to the back cover.',
+    'Spine of Climate. Turn to the back cover.',
+    'Back cover of Climate. Turn to the front cover.'
+  ];
+  let current = 0, angle = angles[0], drag = null, suppressClick = false;
+
+  function turn(index) {
+    current = index;
+    angle = angles[index] + 360 * Math.round((angle - angles[index]) / 360);
+    book.style.setProperty('--angle', angle + 'deg');
+    book.style.setProperty('--pitch', ['-14deg', '0deg', '-2deg'][index]);
+    book.style.setProperty('--shadow', index === 1 ? '.24' : '1');
+    book.setAttribute('aria-label', labels[index]);
+    views.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+  views.forEach((button, i) => button.addEventListener('click', () => turn(i)));
+  book.addEventListener('click', event => {
+    if (event.detail && suppressClick) return;
+    turn(current === 2 ? 0 : 2);
+  });
+  book.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    turn((current + (event.key === 'ArrowRight' ? 1 : 2)) % 3);
+  });
+  book.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    drag = { id:event.pointerId, x:event.clientX, angle:angle };
+    book.setPointerCapture(event.pointerId);
+  });
+  book.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const delta = event.clientX - drag.x;
+    if (!suppressClick && Math.abs(delta) < 7) return;
+    suppressClick = true;
+    book.classList.add('dragging');
+    angle = drag.angle + delta / book.clientWidth * 235;
+    book.style.setProperty('--angle', angle + 'deg');
+    book.style.setProperty('--shadow', Math.max(.24, Math.abs(Math.cos(angle * Math.PI / 180))));
+  });
+  function finish(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    drag = null;
+    book.classList.remove('dragging');
+    if (!suppressClick) return;
+    if (event.type !== 'pointerup' || Math.abs(dx) < 24) return turn(current);
+    if (current === 1) return turn(dx > 0 ? 2 : 0);
+    turn(current === 2 ? 0 : 2);
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type => book.addEventListener(type, finish));
+})();
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
